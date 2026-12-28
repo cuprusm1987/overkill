@@ -120,8 +120,7 @@ class MainActivity : AppCompatActivity() {
                     this@MainActivity,
                     if (snap.running) R.color.accent_red else R.color.accent_green
                 )
-                tvLogs.text = snap.logs.joinToString("
-").ifEmpty { "Menunggu mulai..." }
+                tvLogs.text = snap.logs.joinToString("\n").ifEmpty { "Menunggu mulai..." }
             }
         }
 

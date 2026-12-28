@@ -99,15 +99,15 @@ class GuardService : Service() {
         var total = 0.0
         var avail = 0.0
         raw.lines().forEach { line ->
-            if (line.startsWith("MemTotal:")) total = Regex("\d+").find(line)?.value?.toDouble() ?: 0.0
-            if (line.startsWith("MemAvailable:")) avail = Regex("\d+").find(line)?.value?.toDouble() ?: 0.0
+            if (line.startsWith("MemTotal:")) total = Regex("\\d+").find(line)?.value?.toDouble() ?: 0.0
+            if (line.startsWith("MemAvailable:")) avail = Regex("\\d+").find(line)?.value?.toDouble() ?: 0.0
         }
         return if (total > 0) (((total - avail) / total) * 100.0).toFloat() else 0f
     }
 
     private fun readCpuPct(): Float {
         val line = ShizukuShell.exec("head -n 1 /proc/stat")
-        val parts = line.trim().split(Regex("\s+")).drop(1).mapNotNull { it.toLongOrNull() }
+        val parts = line.trim().split(Regex("\\s+")).drop(1).mapNotNull { it.toLongOrNull() }
         if (parts.size < 5) return 0f
         val tot = parts.take(8).sum()
         val idle = parts.getOrElse(3) { 0L } + parts.getOrElse(4) { 0L }

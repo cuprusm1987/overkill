@@ -37,8 +37,7 @@ object ShizukuShell {
             val sb = StringBuilder()
             var line: String?
             while (reader.readLine().also { line = it } != null) {
-                sb.append(line).append('
-')
+                sb.append(line).append('\n')
             }
             process.waitFor()
             sb.toString().trim()
